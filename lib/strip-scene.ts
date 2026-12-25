@@ -86,7 +86,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
   // Clear plastic: black, added to what is behind it, so only the reflections show. Far cheaper than real refraction.
   const plastic = new THREE.MeshPhysicalMaterial({ color: "#000000", roughness: 0.07, metalness: 0, envMapIntensity: 1, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false });
   const gel = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 });
-  const navy = gel("#0c3fb4");
+  const navy = gel("#0a3fe0");
   const white = gel("#f4f8ff");
 
   // Half a capsule each, the cap a touch wider than the body, as real shells are.
@@ -297,12 +297,12 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
     const flip = ease((p - 0.08) / 0.34); // front to back
     const again = ease((p - 0.66) / 0.24); // back to front
     const label = tall
-      ? Math.min((halfW * 2 * 0.9) / SHORT, (halfH * 2 * 0.9) / LONG)
-      : Math.min((halfW * 2 * 0.84) / LONG, (halfH * 2 * 0.84) / SHORT);
+      ? Math.min((halfW * 2 * 0.88) / SHORT, (halfH * 2 * 0.8) / LONG)
+      : Math.min((halfW * 2 * 0.82) / LONG, (halfH * 2 * 0.76) / SHORT);
     const start = tall
       ? { x: halfW * 0.12, y: clearOf - halfW * 0.62 * 2.92, s: halfW * 0.62, rx: -0.5, ry: -0.28, rz: -0.62 }
-      : { x: halfW * 0.5, y: -halfH * 0.02, s: Math.min(1.12, halfW * 0.165), rx: -0.3, ry: -0.42, rz: 0.5 };
-    strip.position.set(mix(start.x, 0, flip), mix(start.y, 0, flip), 0);
+      : { x: halfW * 0.5, y: -halfH * 0.1, s: Math.min(1.12, halfW * 0.165), rx: -0.3, ry: -0.42, rz: 0.5 };
+    strip.position.set(mix(start.x, 0, flip), mix(start.y, -halfH * 0.07, flip), 0); // a little low, to clear the bar at the top
     strip.scale.setScalar(mix(start.s, label, flip) * mix(1, 0.86, again));
     strip.rotation.set(
       mix(start.rx, 0, flip) - tilt.y * 0.1 - again * 0.25,
