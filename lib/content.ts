@@ -9,17 +9,17 @@ export const waLink = (text?: string) => `https://wa.me/${PHONE.wa}${text ? `?te
 /** Plain <img> files need the site's base path added by hand. */
 export const brandLogo = (id: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}/brands/${id}.webp`;
 
-/** w and h are the carton size in the hero pile; band is the colour of the carton's edge. */
+/** One company per pocket of the hero strip; the tenth pocket stands for the rest. w and h are the logo's size. */
 export const BRANDS = [
-  { id: "sun", name: "Sun Pharma", hi: "सन फ़ार्मा", w: 136, h: 164, band: "#a9d0fb" },
-  { id: "drreddys", name: "Dr. Reddy's", hi: "डॉ. रेड्डीज़", w: 236, h: 92, band: "#0b2a63" },
-  { id: "alkem", name: "Alkem", hi: "एल्केम", w: 172, h: 136, band: "#7db4f5" },
-  { id: "aristo", name: "Aristo", hi: "एरिस्टो", w: 248, h: 84, band: "#0b2a63" },
-  { id: "glenmark", name: "Glenmark", hi: "ग्लेनमार्क", w: 204, h: 130, band: "#a9d0fb" },
-  { id: "himalaya", name: "Himalaya", hi: "हिमालया", w: 150, h: 138, band: "#7db4f5" },
-  { id: "mankind", name: "Mankind", hi: "मैनकाइंड", w: 200, h: 134, band: "#0b2a63" },
-  { id: "intas", name: "Intas", hi: "इंटास", w: 186, h: 98, band: "#a9d0fb" },
-  { id: "cadila", name: "Cadila Pharmaceuticals", hi: "कैडिला फ़ार्मास्युटिकल्स", w: 216, h: 106, band: "#7db4f5" },
+  { id: "sun", name: "Sun Pharma", hi: "सन फ़ार्मा", w: 136, h: 164 },
+  { id: "drreddys", name: "Dr. Reddy's", hi: "डॉ. रेड्डीज़", w: 236, h: 92 },
+  { id: "alkem", name: "Alkem", hi: "एल्केम", w: 172, h: 136 },
+  { id: "aristo", name: "Aristo", hi: "एरिस्टो", w: 248, h: 84 },
+  { id: "glenmark", name: "Glenmark", hi: "ग्लेनमार्क", w: 204, h: 130 },
+  { id: "himalaya", name: "Himalaya", hi: "हिमालया", w: 150, h: 138 },
+  { id: "mankind", name: "Mankind", hi: "मैनकाइंड", w: 200, h: 134 },
+  { id: "intas", name: "Intas", hi: "इंटास", w: 186, h: 98 },
+  { id: "cadila", name: "Cadila Pharmaceuticals", hi: "कैडिला फ़ार्मास्युटिकल्स", w: 216, h: 106 },
 ];
 
 const en = {
@@ -40,13 +40,15 @@ const en = {
     call: "Call",
   },
   how: {
-    h2: "Order in one message",
+    h2: "The dose for every order",
     steps: [
-      "Send your medicine list on WhatsApp, typed or as a photo.",
-      "We reply with price and availability.",
-      "We deliver to your store.",
+      ["list", "Send it on WhatsApp, typed or as a photo."],
+      ["reply", "We tell you price and availability."],
+      ["delivery", "Your order comes to your store."],
     ],
   },
+  strip: { hint: "Press a capsule", ask: "Ask on WhatsApp" },
+  label: { trade: "Medicine wholesaler", since: "Since 1997", hours: "Mon to Sat, 10 am to 8 pm", address: "Hospital Road, Daltonganj 822101" },
   products: {
     h2: "On our shelves",
     rows: [
@@ -98,13 +100,15 @@ const hi: typeof en = {
     call: "कॉल करें",
   },
   how: {
-    h2: "एक मैसेज में ऑर्डर",
+    h2: "हर ऑर्डर की खुराक",
     steps: [
-      "दवाइयों की पर्ची WhatsApp पर भेजें, लिखकर या फ़ोटो खींचकर।",
-      "हम दाम और उपलब्धता बताएँगे।",
-      "माल आपकी दुकान तक पहुँचाएँगे।",
+      ["पर्ची", "WhatsApp पर भेजें, लिखकर या फ़ोटो खींचकर।"],
+      ["जवाब", "हम दाम और उपलब्धता बताएँगे।"],
+      ["डिलीवरी", "माल आपकी दुकान तक पहुँचाएँगे।"],
     ],
   },
+  strip: { hint: "कोई कैप्सूल दबाइए", ask: "WhatsApp पर पूछें" },
+  label: { trade: "थोक दवा विक्रेता", since: "1997 से", hours: "सोम से शनि, सुबह 10 से रात 8 बजे", address: "हॉस्पिटल रोड, डाल्टेनगंज 822101" },
   products: {
     h2: "हमारे यहाँ क्या मिलता है",
     rows: [

@@ -7,7 +7,7 @@ import { content } from "@/lib/content";
 const SHORTEST = 700; // ms since the visit began, so a fast load does not flash past
 const LONGEST = 5000; // a slow connection never holds the page back longer than this
 
-/** Covers the page until its fonts and first-screen pictures are in, then lifts like a shutter. */
+/** Covers the page until its fonts and the medicine strip are in, then lifts like a shutter. */
 export default function Launch() {
   const [progress, setProgress] = useState(0.08);
   const [phase, setPhase] = useState<"loading" | "lifting" | "gone">("loading");
@@ -26,12 +26,11 @@ export default function Launch() {
         timers.push(setTimeout(() => setPhase("gone"), 800));
       }, Math.max(250, SHORTEST - performance.now())));
     };
-    const pictures = [...document.querySelectorAll<HTMLImageElement>(".hero img")].map((img) =>
-      img.complete ? Promise.resolve() : new Promise<void>((done) => {
-        img.addEventListener("load", () => done(), { once: true });
-        img.addEventListener("error", () => done(), { once: true });
-      }));
-    const parts: Promise<unknown>[] = [document.fonts.ready, ...pictures];
+    const strip = new Promise<void>((done) => {
+      if (document.documentElement.dataset.strip) done();
+      else addEventListener("strip-ready", () => done(), { once: true });
+    });
+    const parts: Promise<unknown>[] = [document.fonts.ready, strip];
     let loaded = 0;
     parts.forEach((p) => p.then(() => { if (!over) setProgress(Math.max(0.08, ++loaded / parts.length)); }));
     Promise.all(parts).then(lift);

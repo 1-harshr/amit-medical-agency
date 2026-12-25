@@ -8,8 +8,8 @@ import Delivery from "./Delivery";
 import LangSwitch from "./LangSwitch";
 import Launch from "./Launch";
 import OrderBar from "./OrderBar";
-import Pile from "./Pile";
 import ShopStatus from "./ShopStatus";
+import Strip from "./Strip";
 
 const schema = {
   "@context": "https://schema.org",
@@ -67,34 +67,31 @@ export default function Site() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <noscript><style>{".pile{opacity:1!important}.launch{display:none!important}"}</style></noscript>
+      <noscript><style>{".launch{display:none!important}"}</style></noscript>
 
       <Launch />
       <a className="skip" href="#main">{t.skip}</a>
       <header className="top">
         <div className="wrap">
-          <a className="brand" href="#top">{t.name}</a>
+          <a className="brand" href="#top"><Image src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="60px" alt="" />{t.name}</a>
           <nav aria-label="Main">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
           <LangSwitch lang={lang} onChange={switchLang} />
         </div>
       </header>
 
       <main id="main">
-        <section className="hero" id="top">
-          <Pile />
-          <div className="wrap hero-main">
-            <div className="hero-copy">
-              <h1>{t.hero.h1.map((line, i) => <span key={i}>{line} </span>)}</h1>
-              <p className="tag">{t.hero.tag}</p>
-              <p>{t.hero.lead}</p>
-              <div className="actions" id="order">
-                <a className="btn white" href={waLink(t.hero.orderMsg)} target="_blank" rel="noopener">{t.hero.order}</a>
-                <a className="btn line" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
-              </div>
+        <Strip t={t} lang={lang}>
+          <div className="wrap hero-copy">
+            <h1>{t.hero.h1.map((line, i) => <span key={i}>{line} </span>)}</h1>
+            <p className="tag">{t.hero.tag}</p>
+            <p>{t.hero.lead}</p>
+            <div className="actions" id="order">
+              <a className="btn white" href={waLink(t.hero.orderMsg)} target="_blank" rel="noopener">{t.hero.order}</a>
+              <a className="btn line" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
             </div>
-            <Image className="badge" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="(max-width: 640px) 150px, 420px" alt={t.name} loading="eager" />
           </div>
-        </section>
+          <Image className="badge" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="420px" alt="" />
+        </Strip>
 
         <section className="companies" id="companies">
           <div className="wrap">
@@ -110,11 +107,11 @@ export default function Site() {
             <ul>
               {t.products.rows.map((row, i) => (
                 <li key={PHOTOS[i]} className={PHOTOS[i]}>
-                  <Image src={PHOTOS[i]} alt="" fill sizes="(max-width: 1000px) 50vw, 760px" />
-                  <div>
+                  <div className="shell">
                     <h3>{row.name}</h3>
                     <p>{row.text}</p>
                   </div>
+                  <div className="fill"><Image src={PHOTOS[i]} alt="" fill sizes="(max-width: 700px) 100vw, 760px" /></div>
                 </li>
               ))}
             </ul>
@@ -122,17 +119,15 @@ export default function Site() {
         </section>
 
         <section className="how" id="how">
-          <Image src="racks" alt="" fill sizes="100vw" />
           <div className="wrap">
             <h2>{t.how.h2}</h2>
-            <ol>{t.how.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+            <ol>{t.how.steps.map(([what, text]) => <li key={what}><h3>{what}</h3><p>{text}</p></li>)}</ol>
           </div>
         </section>
 
         <section className="delivery" id="delivery">
           <div className="wrap delivery-grid">
             <Delivery t={t.delivery} />
-            <div className="photo"><Image src="cartons" alt="" fill sizes="(max-width: 1000px) 100vw, 620px" /></div>
           </div>
         </section>
 
