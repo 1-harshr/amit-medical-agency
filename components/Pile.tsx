@@ -23,6 +23,7 @@ for (let i = 0; i < Math.max(BRANDS.length, loose.length); i++) {
 }
 
 const STEP = 1000 / 60;
+const UPRIGHT_FOR = 420; // steps after a disturbance during which leaning cartons are turned back up
 
 export default function Pile() {
   const box = useRef<HTMLDivElement>(null);
@@ -42,6 +43,7 @@ export default function Pile() {
     let last = 0;
     let debt = 0;
     let visible = true;
+    let steps = 0;
 
     const draw = () =>
       bodies.forEach((b, i) => {
@@ -49,12 +51,24 @@ export default function Pile() {
         el.style.transform = `translate(${b.position.x - el.offsetWidth / 2}px, ${b.position.y - el.offsetHeight / 2}px) rotate(${b.angle}rad)`;
       });
 
+    const step = () => {
+      Engine.update(engine, STEP);
+      if (steps++ > UPRIGHT_FOR) return;
+      // Turn leaning cartons back up, so the company names stay readable.
+      bodies.forEach((b, i) => {
+        if (ITEMS[i].kind !== "carton" || b.isSleeping || grab?.bodyB === b) return;
+        const lean = Math.atan2(Math.sin(b.angle), Math.cos(b.angle));
+        if (Math.abs(lean) > 0.2) Body.setAngularVelocity(b, b.angularVelocity * 0.85 - lean * 0.02);
+      });
+    };
+
     const build = (settle: boolean) => {
       width = root.clientWidth;
       height = root.clientHeight;
-      const k = Math.min(1.1, Math.max(0.5, width / 1340));
+      const k = Math.min(1.1, Math.max(0.52, width / 1180));
       root.style.setProperty("--k", String(k));
       grab = null;
+      steps = 0;
       engine = Engine.create({ enableSleeping: true, positionIterations: 10 });
       const wall = { isStatic: true, friction: 0.6 };
       floor = Bodies.rectangle(width / 2, height + 200, width + 1000, 400, wall);
@@ -75,7 +89,7 @@ export default function Pile() {
       // Heavier turning keeps most cartons upright, so the logos stay readable.
       bodies.forEach((b, i) => ITEMS[i].kind === "carton" && Body.setInertia(b, b.inertia * 4));
       Composite.add(engine.world, bodies);
-      if (settle) for (let i = 0; i < 700; i++) Engine.update(engine, STEP);
+      if (settle) for (let i = 0; i < 700; i++) step();
       draw();
       root.dataset.ready = "true";
     };
@@ -85,7 +99,7 @@ export default function Pile() {
       debt = Math.min(debt + (last ? now - last : STEP), STEP * 4);
       last = now;
       while (debt >= STEP) {
-        Engine.update(engine, STEP);
+        step();
         debt -= STEP;
       }
       draw();
@@ -97,6 +111,7 @@ export default function Pile() {
       else if (!moving) last = 0;
     };
     const wake = () => {
+      steps = 0;
       bodies.forEach((b) => Sleeping.set(b, false));
       run();
     };
@@ -188,7 +203,7 @@ export default function Pile() {
           className={`item ${it.kind} ${it.tone ?? ""}`}
           style={{ "--w": it.w, "--h": it.h, "--band": it.brand?.band } as React.CSSProperties}
         >
-          {it.brand && <span className="face"><img src={`/brands/${it.brand.id}.webp`} alt="" draggable={false} /></span>}
+          {it.brand && <span className="face"><img src={`/brands/${it.brand.id}.webp`} alt="" draggable={false} />{it.brand.id === "himalaya" && <b>Himalaya</b>}</span>}
         </div>
       ))}
     </div>

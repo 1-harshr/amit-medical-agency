@@ -17,10 +17,10 @@ const write = (store: "sessionStorage" | "localStorage", key: string, value: Sav
 export default function OrderSlip({ t }: { t: Content["slip"] }) {
   const [shop, setShop] = useState("");
   const [town, setTown] = useState("");
-  const [rows, setRows] = useState<Row[]>([1, 2, 3].map((id) => ({ id, item: "", qty: "" })));
+  const [rows, setRows] = useState<Row[]>([1, 2].map((id) => ({ id, item: "", qty: "" })));
   const [error, setError] = useState<{ field: string; text: string } | null>(null);
   const form = useRef<HTMLFormElement>(null);
-  const nextId = useRef(4);
+  const nextId = useRef(3);
   const [last, setLast] = useState<Saved | null>(null);
   const loaded = useRef(false);
 
@@ -37,6 +37,7 @@ export default function OrderSlip({ t }: { t: Content["slip"] }) {
     setLast(read("localStorage", "slip-last"));
     const onTown = (e: Event) => {
       setTown((e as CustomEvent<string>).detail);
+      form.current?.scrollIntoView();
       form.current?.querySelector<HTMLInputElement>("#shop")?.focus({ preventScroll: true });
     };
     addEventListener("slip:town", onTown);
@@ -93,21 +94,24 @@ export default function OrderSlip({ t }: { t: Content["slip"] }) {
 
   const bad = (field: string) => (error?.field === field ? { "aria-invalid": true, "aria-describedby": "slip-error" } : {});
 
+  const why = (field: string) => error?.field === field && <span className="error" id="slip-error" role="alert">{error.text}</span>;
+
   return (
-    <form className="slip" ref={form} onSubmit={submit} noValidate>
+    <form className="slip" id="slip" ref={form} onSubmit={submit} noValidate>
       <div className="slip-top">
-        <h3>{t.head}</h3>
+        <h2>{t.head}</h2>
         {last && <button type="button" className="add" onClick={() => fill(last)}>{t.repeat}</button>}
       </div>
       <div className="slip-who">
         <label htmlFor="shop">
           {t.shop}
-          <input id="shop" value={shop} maxLength={80} autoComplete="organization" {...bad("shop")}
+          <input id="shop" name="shop" value={shop} maxLength={80} autoComplete="organization" {...bad("shop")}
             onChange={(e) => { setShop(e.target.value); setError(null); }} />
+          {why("shop")}
         </label>
         <label htmlFor="town">
           {t.town}
-          <input id="town" value={town} maxLength={60} autoComplete="address-level2" onChange={(e) => setTown(e.target.value)} />
+          <input id="town" name="town" value={town} maxLength={60} autoComplete="address-level2" onChange={(e) => setTown(e.target.value)} />
         </label>
       </div>
       <div className="slip-row slip-cols" aria-hidden="true">
@@ -117,21 +121,20 @@ export default function OrderSlip({ t }: { t: Content["slip"] }) {
         {rows.map((r, i) => (
           <li className="slip-row" key={r.id}>
             <span aria-hidden="true">{i + 1}</span>
-            <input id={`item-${r.id}`} value={r.item} maxLength={80} autoComplete="off" aria-label={`${t.item} ${i + 1}`}
+            <input id={`item-${r.id}`} name={`item-${i + 1}`} value={r.item} maxLength={80} autoComplete="off" placeholder={t.itemHint} aria-label={`${t.item} ${i + 1}`}
               {...bad(`item-${r.id}`)} enterKeyHint="next" onKeyDown={(e) => onEnter(e, i)} onChange={(e) => edit(r.id, { item: e.target.value })} />
-            <input id={`qty-${r.id}`} value={r.qty} maxLength={30} autoComplete="off" aria-label={`${t.qty} ${i + 1}`}
+            <input id={`qty-${r.id}`} name={`qty-${i + 1}`} value={r.qty} maxLength={30} autoComplete="off" aria-label={`${t.qty} ${i + 1}`}
               placeholder={t.qtyHint} enterKeyHint="next" onKeyDown={(e) => onEnter(e, i)} onChange={(e) => edit(r.id, { qty: e.target.value })} />
             <button type="button" className="x" aria-label={`${t.remove} ${i + 1}`} disabled={rows.length === 1}
               onClick={() => { setError(null); setRows((all) => all.filter((x) => x.id !== r.id)); }}>×</button>
+            {why(`item-${r.id}`)}
           </li>
         ))}
       </ol>
       <button type="button" className="add" onClick={addRow}>
         {t.add}
       </button>
-      <p className="error" id="slip-error" role="alert">{error?.text}</p>
-      <button type="submit" className="btn send">{t.send}</button>
-      <p className="note">{t.photo} <a href={waLink(t.photoMsg)} target="_blank" rel="noopener">{t.photoLink}</a></p>
+      <button type="submit" className="btn solid send">{t.send}</button>
     </form>
   );
 }

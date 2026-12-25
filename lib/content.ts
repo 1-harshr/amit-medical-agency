@@ -8,15 +8,15 @@ export const waLink = (text?: string) => `https://wa.me/${PHONE.wa}${text ? `?te
 
 /** w and h are the carton size in the hero pile; band is the colour of the carton's edge. */
 export const BRANDS = [
-  { id: "sun", name: "Sun Pharma", hi: "सन फ़ार्मा", w: 136, h: 164, band: "#3f8ae6" },
+  { id: "sun", name: "Sun Pharma", hi: "सन फ़ार्मा", w: 136, h: 164, band: "#a9d0fb" },
   { id: "drreddys", name: "Dr. Reddy's", hi: "डॉ. रेड्डीज़", w: 236, h: 92, band: "#0b2a63" },
-  { id: "alkem", name: "Alkem", hi: "एल्केम", w: 172, h: 136, band: "#14469b" },
-  { id: "aristo", name: "Aristo", hi: "एरिस्टो", w: 248, h: 84, band: "#1f66dc" },
-  { id: "glenmark", name: "Glenmark", hi: "ग्लेनमार्क", w: 204, h: 130, band: "#0f3f94" },
-  { id: "himalaya", name: "Himalaya", hi: "हिमालया", w: 150, h: 138, band: "#5aa5f2" },
-  { id: "mankind", name: "Mankind", hi: "मैनकाइंड", w: 200, h: 134, band: "#143a86" },
-  { id: "intas", name: "Intas", hi: "इंटास", w: 186, h: 98, band: "#2f7ad6" },
-  { id: "cadila", name: "Cadila Pharmaceuticals", hi: "कैडिला फ़ार्मास्युटिकल्स", w: 216, h: 106, band: "#0b2a63" },
+  { id: "alkem", name: "Alkem", hi: "एल्केम", w: 172, h: 136, band: "#7db4f5" },
+  { id: "aristo", name: "Aristo", hi: "एरिस्टो", w: 248, h: 84, band: "#0b2a63" },
+  { id: "glenmark", name: "Glenmark", hi: "ग्लेनमार्क", w: 204, h: 130, band: "#a9d0fb" },
+  { id: "himalaya", name: "Himalaya", hi: "हिमालया", w: 150, h: 138, band: "#7db4f5" },
+  { id: "mankind", name: "Mankind", hi: "मैनकाइंड", w: 200, h: 134, band: "#0b2a63" },
+  { id: "intas", name: "Intas", hi: "इंटास", w: 186, h: 98, band: "#a9d0fb" },
+  { id: "cadila", name: "Cadila Pharmaceuticals", hi: "कैडिला फ़ार्मास्युटिकल्स", w: 216, h: 106, band: "#7db4f5" },
 ];
 
 const en = {
@@ -25,12 +25,14 @@ const en = {
     "Medicine wholesaler on Hospital Road, Daltonganj since 1997. Medicines, generics, injections and baby care, delivered across Palamu, Garhwa and Latehar. Order on WhatsApp: 70048 59677.",
   name: "Amit Medical Agency",
   logo: { src: "/logo-en.webp", w: 1000, h: 874 },
-  nav: { slip: "Order", products: "Products", companies: "Companies", delivery: "Delivery", contact: "Contact" },
+  nav: { slip: "Order", companies: "Companies", products: "Products", delivery: "Delivery", contact: "Contact" },
+  skip: "Skip to the order slip",
   hero: {
     h1: ["Medicine", "by the carton"],
     lead: "Wholesale supply to medical stores, clinics and hospitals across Palamu, Garhwa and Latehar. In Daltonganj since 1997.",
     order: "Write an order",
     call: "Call",
+    photo: "Send a photo of your list",
   },
   slip: {
     h2: "Write your slip. Send it on WhatsApp.",
@@ -39,8 +41,6 @@ const en = {
       "WhatsApp opens with the order typed out. Press send.",
       "We reply with price and availability, then deliver.",
     ],
-    photo: "Already have a handwritten list?",
-    photoLink: "Send its photo on WhatsApp",
     photoMsg: "Hello, I am sending a photo of my medicine list.",
     repeat: "Fill in my last order",
     head: "Order slip",
@@ -48,6 +48,7 @@ const en = {
     town: "Town",
     item: "Medicine",
     qty: "Quantity",
+    itemHint: "e.g. Paracetamol 650",
     qtyHint: "10 boxes",
     add: "+ Add another medicine",
     remove: "Remove medicine",
@@ -69,7 +70,7 @@ const en = {
     ],
     trade: "Wholesale only. We do not sell directly to patients.",
   },
-  companies: { h2: "Companies we stock", more: "…and many more", ask: "Ask about another company", lead: "Tap a company to ask about its medicines on WhatsApp.", askMsg: "Hello, I want to ask about medicines from" },
+  companies: { h2: "Companies we stock", more: "…and many more", ask: "Ask about another company", pause: "Pause", play: "Play", lead: "Tap a company to ask about its medicines on WhatsApp.", askMsg: "Hello, I want to ask about medicines from" },
   delivery: {
     h2: "Three districts, one supplier",
     lead: "We deliver from Daltonganj to stores and clinics across Palamu, Garhwa and Latehar.",
@@ -77,15 +78,12 @@ const en = {
     order: "Order for",
     ask: "Town not listed? Ask us on",
     towns: { daltonganj: "Daltonganj", garhwa: "Garhwa", latehar: "Latehar", hussainabad: "Hussainabad", chhatarpur: "Chhatarpur" },
-    mapLabel: "Map of delivery routes from Daltonganj to Garhwa, Latehar, Chhatarpur and Hussainabad",
   },
   contact: {
-    trade: "Wholesale medicines",
-    since: "Since 1997",
-    h2: "Run by Manoj Kumar Sinha",
+    owner: ["Run by", "Manoj Kumar Sinha"],
+    h2: "Call us, or come to the shop",
     address: ["Address", "Hospital Road, Daltonganj, Palamu, Jharkhand 822101"],
     map: "Find the road on Google Maps",
-    phone: "Phone and WhatsApp",
     hours: ["Hours", "Monday to Saturday, 10 am to 8 pm. Closed Sunday."],
     open: "Open now",
     closed: "Closed now",
@@ -93,7 +91,6 @@ const en = {
   },
   foot: "Your health, our commitment",
   marks: "Company names and logos belong to their respective owners.",
-  photo: "Koel river photo:",
 };
 
 const hi: typeof en = {
@@ -102,12 +99,14 @@ const hi: typeof en = {
     "हॉस्पिटल रोड, डाल्टेनगंज में 1997 से थोक दवा विक्रेता। दवाइयाँ, जेनेरिक, इंजेक्शन और बेबी केयर। पलामू, गढ़वा और लातेहार में डिलीवरी। WhatsApp पर ऑर्डर करें: 70048 59677।",
   name: "अमित मेडिकल एजेंसी",
   logo: { src: "/logo-hi.webp", w: 959, h: 1000 },
-  nav: { slip: "ऑर्डर", products: "उत्पाद", companies: "कंपनियाँ", delivery: "डिलीवरी", contact: "संपर्क" },
+  nav: { slip: "ऑर्डर", companies: "कंपनियाँ", products: "उत्पाद", delivery: "डिलीवरी", contact: "संपर्क" },
+  skip: "सीधे ऑर्डर पर्ची पर जाएँ",
   hero: {
-    h1: ["दवाइयाँ,", "थोक में"],
+    h1: ["दवाइयाँ", "थोक में"],
     lead: "पलामू, गढ़वा और लातेहार के मेडिकल स्टोर, क्लिनिक और अस्पतालों के लिए थोक सप्लाई। 1997 से डाल्टेनगंज में।",
     order: "ऑर्डर लिखें",
     call: "कॉल करें",
+    photo: "पर्ची की फ़ोटो भेजें",
   },
   slip: {
     h2: "पर्ची लिखें, WhatsApp पर भेजें।",
@@ -116,8 +115,6 @@ const hi: typeof en = {
       "WhatsApp में ऑर्डर लिखा हुआ खुलेगा। बस भेज दें।",
       "हम दाम और उपलब्धता बताएँगे, फिर माल पहुँचाएँगे।",
     ],
-    photo: "पर्ची पहले से हाथ से लिखी है?",
-    photoLink: "उसकी फ़ोटो WhatsApp पर भेजें",
     photoMsg: "नमस्ते, मैं अपनी दवाइयों की पर्ची की फ़ोटो भेज रहा/रही हूँ।",
     repeat: "पिछला ऑर्डर भरें",
     head: "ऑर्डर पर्ची",
@@ -125,6 +122,7 @@ const hi: typeof en = {
     town: "शहर / गाँव",
     item: "दवा",
     qty: "मात्रा",
+    itemHint: "जैसे Paracetamol 650",
     qtyHint: "10 डिब्बे",
     add: "+ एक और दवा जोड़ें",
     remove: "दवा हटाएँ",
@@ -146,7 +144,7 @@ const hi: typeof en = {
     ],
     trade: "केवल थोक बिक्री। मरीज़ों को सीधी बिक्री नहीं।",
   },
-  companies: { h2: "जिन कंपनियों की दवाइयाँ हम रखते हैं", more: "…और भी कई कंपनियाँ", ask: "दूसरी कंपनी के बारे में पूछें", lead: "किसी भी कंपनी पर टैप करें और उसकी दवाइयों के बारे में WhatsApp पर पूछें।", askMsg: "नमस्ते, मुझे इस कंपनी की दवाइयों के बारे में पूछना है:" },
+  companies: { h2: "जिन कंपनियों की दवाइयाँ हम रखते हैं", more: "…और भी कई कंपनियाँ", ask: "दूसरी कंपनी के बारे में पूछें", pause: "रोकें", play: "चलाएँ", lead: "किसी भी कंपनी पर टैप करें और उसकी दवाइयों के बारे में WhatsApp पर पूछें।", askMsg: "नमस्ते, मुझे इस कंपनी की दवाइयों के बारे में पूछना है:" },
   delivery: {
     h2: "तीन ज़िले, एक सप्लायर",
     lead: "डाल्टेनगंज से पलामू, गढ़वा और लातेहार के मेडिकल स्टोर और क्लिनिक तक डिलीवरी।",
@@ -154,15 +152,12 @@ const hi: typeof en = {
     order: "ऑर्डर लिखें:",
     ask: "आपका इलाका सूची में नहीं है? पूछें:",
     towns: { daltonganj: "डाल्टेनगंज", garhwa: "गढ़वा", latehar: "लातेहार", hussainabad: "हुसैनाबाद", chhatarpur: "छतरपुर" },
-    mapLabel: "डाल्टेनगंज से गढ़वा, लातेहार, छतरपुर और हुसैनाबाद तक डिलीवरी का नक्शा",
   },
   contact: {
-    trade: "थोक दवा विक्रेता",
-    since: "सन् 1997 से",
-    h2: "संचालक: मनोज कुमार सिन्हा",
+    owner: ["संचालक", "मनोज कुमार सिन्हा"],
+    h2: "फ़ोन करें या दुकान पर आएँ",
     address: ["पता", "हॉस्पिटल रोड, डाल्टेनगंज, पलामू, झारखंड 822101"],
     map: "Google Maps पर सड़क देखें",
-    phone: "फ़ोन और WhatsApp",
     hours: ["समय", "सोमवार से शनिवार, सुबह 10 से रात 8 बजे। रविवार बंद।"],
     open: "अभी खुला है",
     closed: "अभी बंद है",
@@ -170,7 +165,6 @@ const hi: typeof en = {
   },
   foot: "आपकी सेहत, हमारी जिम्मेदारी",
   marks: "कंपनियों के नाम और लोगो उनके अपने मालिकों के हैं।",
-  photo: "कोयल नदी की फ़ोटो:",
 };
 
 export const content = { en, hi };

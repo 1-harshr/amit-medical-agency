@@ -1,10 +1,12 @@
-import { BRANDS, content, MAP_URL, PHONE, waLink, type Lang } from "@/lib/content";
+import { content, MAP_URL, PHONE, waLink, type Lang } from "@/lib/content";
 import Image from "next/image";
+import Companies from "./Companies";
 import Delivery from "./Delivery";
 import LangSwitch from "./LangSwitch";
+import OrderBar from "./OrderBar";
 import OrderSlip from "./OrderSlip";
 import Pile from "./Pile";
-import Storefront from "./Storefront";
+import ShopStatus from "./ShopStatus";
 
 const schema = {
   "@context": "https://schema.org",
@@ -35,6 +37,7 @@ export default function Site({ lang }: { lang: Lang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <noscript><style>{".pile{opacity:1!important}"}</style></noscript>
 
+      <a className="skip" href="#slip">{t.skip}</a>
       <header className="top">
         <div className="wrap">
           <a className="brand" href="#top">{t.name}</a>
@@ -43,47 +46,23 @@ export default function Site({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-      <section className="hero" id="top">
-        <div className="wrap hero-main">
-          <div className="hero-copy">
-            <h1>{t.hero.h1.map((line) => <span key={line}>{line} </span>)}</h1>
-            <p>{t.hero.lead}</p>
-            <div className="actions">
-              <a className="btn navy" href="#slip">{t.hero.order}</a>
-              <a className="btn line" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
-            </div>
-          </div>
-          <img className="badge" src={t.logo.src} width={t.logo.w} height={t.logo.h} alt={t.name} fetchPriority="high" />
-        </div>
-        <Pile />
-      </section>
-
       <main>
-        <section className="order" id="slip">
-          <Image className="backdrop" src="/photos/racks.jpg" alt="" fill sizes="100vw" />
-          <div className="wrap order-grid">
-            <div>
-              <h2>{t.slip.h2}</h2>
-              <ol className="steps">{t.slip.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        <section className="hero" id="top">
+          <Pile />
+          <div className="wrap hero-main">
+            <div className="hero-copy">
+              <h1>{t.hero.h1.map((line) => <span key={line}>{line} </span>)}</h1>
+              <p>{t.hero.lead}</p>
+              <div className="actions">
+                <a className="btn white" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
+                <a className="btn line" href={waLink(t.slip.photoMsg)} target="_blank" rel="noopener">{t.hero.photo}</a>
+              </div>
             </div>
-            <OrderSlip t={t.slip} />
+            <div className="pad">
+              <OrderSlip t={t.slip} />
+              <Image className="stamp" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="190px" alt={t.name} loading="eager" />
+            </div>
           </div>
-        </section>
-
-        <section className="products" id="products">
-          <div className="wrap"><h2>{t.products.h2}</h2></div>
-            <ul>
-              {t.products.rows.map((row, i) => (
-                <li key={row.name} className={PHOTOS[i]}>
-                  <Image src={`/photos/${PHOTOS[i]}.jpg`} alt="" fill sizes="(max-width: 1000px) 100vw, 50vw" />
-                  <div>
-                    <h3>{row.name}</h3>
-                    <p>{row.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="wrap trade">{t.products.trade}</p>
         </section>
 
         <section className="companies" id="companies">
@@ -91,52 +70,63 @@ export default function Site({ lang }: { lang: Lang }) {
             <h2>{t.companies.h2}</h2>
             <p className="lead">{t.companies.lead}</p>
           </div>
-          <div className="marquee">
-            {/* The second copy makes the loop seamless; it is hidden from screen readers and the keyboard. */}
-            {[false, true].map((copy) => (
-              <ul key={String(copy)} aria-hidden={copy || undefined}>
-                {BRANDS.map((b) => {
-                  const name = lang === "hi" ? b.hi : b.name;
-                  return (
-                    <li key={b.id}>
-                      <a href={waLink(`${t.companies.askMsg} ${b.name}`)} target="_blank" rel="noopener" tabIndex={copy ? -1 : undefined}>
-                        <img src={`/brands/${b.id}.webp`} alt={b.id === "himalaya" ? "" : name} />
-                        {b.id === "himalaya" && <span>{name}</span>}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
+          <Companies t={t.companies} lang={lang} />
+        </section>
+
+        <section className="products" id="products">
+          <div className="wrap">
+            <div className="split"><h2>{t.products.h2}</h2><p>{t.products.trade}</p></div>
+            <ul>
+              {t.products.rows.map((row, i) => (
+                <li key={row.name} className={PHOTOS[i]}>
+                  <Image src={`/photos/${PHOTOS[i]}.jpg`} alt="" fill sizes="(max-width: 1000px) 50vw, 760px" />
+                  <div>
+                    <h3>{row.name}</h3>
+                    <p>{row.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="wrap more">
-            <strong>{t.companies.more}</strong>
-            <a href={waLink()} target="_blank" rel="noopener">{t.companies.ask}</a>
+        </section>
+
+        <section className="how" id="how">
+          <Image src="/photos/racks.jpg" alt="" fill sizes="100vw" />
+          <div className="wrap">
+            <h2>{t.slip.h2}</h2>
+            <ol>{t.slip.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           </div>
         </section>
 
         <section className="delivery" id="delivery">
-          <Image className="backdrop" src="/photos/koel.jpg" alt="" fill sizes="100vw" />
-          <Delivery t={t.delivery} />
+          <div className="wrap delivery-grid">
+            <Delivery t={t.delivery} />
+            <div className="photo"><Image src="/photos/cartons.jpg" alt="" fill sizes="(max-width: 1000px) 100vw, 620px" /></div>
+          </div>
         </section>
 
         <section className="contact" id="contact">
           <div className="wrap contact-grid">
-            <Storefront t={t.contact} />
             <div>
-            <h2>{t.contact.h2}</h2>
-            <dl>
-              <div><dt>{t.contact.address[0]}</dt><dd>{t.contact.address[1]}<br /><a href={MAP_URL} target="_blank" rel="noopener">{t.contact.map}</a></dd></div>
-              <div><dt>{t.contact.phone}</dt><dd><a href={`tel:${PHONE.tel}`}>+91 {PHONE.shown}</a> · <a href={`https://wa.me/${PHONE.wa}`} target="_blank" rel="noopener">WhatsApp</a></dd></div>
-              <div><dt>{t.contact.hours[0]}</dt><dd>{t.contact.hours[1]}</dd></div>
-            </dl>
+              <h2>{t.contact.h2}</h2>
+              <a className="number" href={`tel:${PHONE.tel}`}>{PHONE.shown}</a>
+              <div className="actions">
+                <a className="btn white" href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+                <a className="btn line" href={MAP_URL} target="_blank" rel="noopener">{t.contact.map}</a>
+              </div>
             </div>
+            <Image src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="320px" alt="" />
           </div>
+          <dl className="wrap">
+            <div><dt>{t.contact.address[0]}</dt><dd>{t.contact.address[1]}</dd></div>
+            <div><dt>{t.contact.hours[0]}</dt><dd>{t.contact.hours[1]}<ShopStatus t={t.contact} /></dd></div>
+            <div><dt>{t.contact.owner[0]}</dt><dd>{t.contact.owner[1]}</dd></div>
+          </dl>
         </section>
       </main>
 
-      <footer><div className="wrap"><strong>{t.foot}</strong><small>{t.marks} {t.photo} Marian kispotta, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></div></footer>
-      <div className="bar"><a href={`tel:${PHONE.tel}`}>{t.hero.call}</a><a href="#slip">{t.hero.order}</a></div>
+      <footer><div className="wrap"><strong>{t.foot}</strong><small>{t.marks}</small></div></footer>
+      <OrderBar call={t.hero.call} order={t.hero.order} />
     </>
   );
 }

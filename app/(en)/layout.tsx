@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: t.description,
   openGraph: { type: "website", title: t.title, description: t.description },
 };
-export const viewport: Viewport = { themeColor: "#a9d0fb" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 // Returning Hindi readers, and phones set to Hindi, go straight to the Hindi page.
 const pickLang = `try{var l=localStorage.getItem("lang");if(location.pathname==="/"&&(l==="hi"||(!l&&/^hi/i.test(navigator.language))))location.replace("/hi"+location.hash)}catch(e){}`;

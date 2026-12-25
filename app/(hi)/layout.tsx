@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: t.description,
   openGraph: { type: "website", title: t.title, description: t.description },
 };
-export const viewport: Viewport = { themeColor: "#a9d0fb" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
