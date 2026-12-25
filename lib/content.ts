@@ -6,6 +6,9 @@ export const MAP_URL =
 
 export const waLink = (text?: string) => `https://wa.me/${PHONE.wa}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
+/** Plain <img> files need the site's base path added by hand. */
+export const brandLogo = (id: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}/brands/${id}.webp`;
+
 /** w and h are the carton size in the hero pile; band is the colour of the carton's edge. */
 export const BRANDS = [
   { id: "sun", name: "Sun Pharma", hi: "सन फ़ार्मा", w: 136, h: 164, band: "#a9d0fb" },
@@ -24,12 +27,13 @@ const en = {
   description:
     "Medicine wholesaler on Hospital Road, Daltonganj since 1997. Medicines, generics, injections and baby care, delivered across Palamu, Garhwa and Latehar. Order on WhatsApp: 70048 59677.",
   name: "Amit Medical Agency",
-  logo: { src: "/logo-en.webp", w: 1000, h: 874 },
+  logo: { src: "logo-en", w: 1000, h: 874 },
   nav: { companies: "Companies", products: "Products", delivery: "Delivery", contact: "Contact" },
   launching: "Opening the shop…",
   skip: "Skip to content",
   hero: {
-    h1: ["Medicine", "by the carton"],
+    h1: ["Amit Medical", "Agency"],
+    tag: "Medicine by the carton",
     lead: "Wholesale supply to medical stores, clinics and hospitals across Palamu, Garhwa and Latehar. In Daltonganj since 1997.",
     order: "Order on WhatsApp",
     orderMsg: "Hello, I want to order medicines.",
@@ -81,12 +85,13 @@ const hi: typeof en = {
   description:
     "हॉस्पिटल रोड, डाल्टेनगंज में 1997 से थोक दवा विक्रेता। दवाइयाँ, जेनेरिक, इंजेक्शन और बेबी केयर। पलामू, गढ़वा और लातेहार में डिलीवरी। WhatsApp पर ऑर्डर करें: 70048 59677।",
   name: "अमित मेडिकल एजेंसी",
-  logo: { src: "/logo-hi.webp", w: 959, h: 1000 },
+  logo: { src: "logo-hi", w: 959, h: 1000 },
   nav: { companies: "कंपनियाँ", products: "उत्पाद", delivery: "डिलीवरी", contact: "संपर्क" },
   launching: "दुकान खुल रही है…",
   skip: "सीधे मुख्य जानकारी पर जाएँ",
   hero: {
-    h1: ["दवाइयाँ", "थोक में"],
+    h1: ["अमित मेडिकल", "एजेंसी"],
+    tag: "दवाइयाँ, थोक में",
     lead: "पलामू, गढ़वा और लातेहार के मेडिकल स्टोर, क्लिनिक और अस्पतालों के लिए थोक सप्लाई। 1997 से डाल्टेनगंज में।",
     order: "WhatsApp पर ऑर्डर करें",
     orderMsg: "नमस्ते, मुझे दवाइयों का ऑर्डर देना है।",

@@ -2,7 +2,7 @@
 
 import Matter from "matter-js";
 import { useEffect, useRef } from "react";
-import { BRANDS } from "@/lib/content";
+import { BRANDS, brandLogo } from "@/lib/content";
 
 const { Bodies, Body, Composite, Constraint, Engine, Sleeping } = Matter;
 
@@ -219,7 +219,7 @@ export default function Pile() {
           className={`item ${it.kind} ${it.tone ?? ""}`}
           style={{ "--w": it.w, "--h": it.h, "--band": it.brand?.band } as React.CSSProperties}
         >
-          {it.brand && <span className="face"><img src={`/brands/${it.brand.id}.webp`} alt="" draggable={false} />{it.brand.id === "himalaya" && <b>Himalaya</b>}</span>}
+          {it.brand && <span className="face"><img src={brandLogo(it.brand.id)} alt="" draggable={false} />{it.brand.id === "himalaya" && <b>Himalaya</b>}</span>}
         </div>
       ))}
     </div>

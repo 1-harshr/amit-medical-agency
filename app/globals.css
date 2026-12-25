@@ -44,6 +44,7 @@ img { display: block; max-width: 100%; height: auto; }
 .launch[data-lifting] { transform: translateY(-101%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
 .launch img { width: min(240px, 56vw); }
 .launch p { font-weight: 500; }
+html[lang="en"] .launch .hi, html[lang="hi"] .launch .en { display: none; }
 .dose { width: 200px; height: 34px; padding: 5px; border: 3px solid var(--white); border-radius: 99px; }
 .dose i { display: block; height: 100%; background: var(--white); transition: clip-path .25s; }
 @keyframes launch-failsafe { to { visibility: hidden; } } /* never trap the page if scripts fail */
@@ -61,13 +62,15 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Hero */
 .hero { position: relative; background: var(--blue); color: var(--white); }
-.hero-main { display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 48px; align-items: center; min-height: min(100svh - 68px, 860px); padding: 24px 0 clamp(240px, 24vw, 330px); pointer-events: none; }
+.hero-main { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 48px; align-items: center; min-height: min(100svh - 68px, 860px); padding: 24px 0 clamp(240px, 24vw, 330px); pointer-events: none; }
 .hero-main > * > * { pointer-events: auto; }
 h1 { font-size: clamp(4rem, 9.2vw, 8.6rem); line-height: .86; letter-spacing: -.01em; }
 h1 span { display: block; }
 html[lang="hi"] h1 { font-size: clamp(4rem, 9.6vw, 8.6rem); line-height: 1.12; letter-spacing: 0; }
 .hero-copy > p { font-size: 1.25rem; font-weight: 500; line-height: 1.55; max-width: 30em; margin-top: 18px; }
 .hero-copy .actions { width: fit-content; }
+.hero-copy > .tag { font: 700 clamp(1.8rem, 3vw, 2.7rem)/1.25 var(--display); color: var(--sky); margin-top: 14px; }
+.hero-copy > .tag + p { margin-top: 8px; }
 .badge { rotate: 4deg; filter: drop-shadow(0 14px 22px rgba(6, 26, 66, .35)); }
 
 .pile { position: absolute; inset: 0; overflow: clip; pointer-events: none; opacity: 0; --k: 1; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; }
@@ -185,7 +188,7 @@ footer small { font-size: 1rem; color: #c9d5ea; }
   .lang button { padding-inline: 10px; font-size: 1rem; }
   h1 { font-size: 19vw; }
   html[lang="hi"] h1 { font-size: 18vw; }
-  .hero-main { grid-template-columns: 1fr; gap: 14px; padding: 20px 0 270px; }
+  .hero-main { grid-template-columns: 1fr; gap: 24px; padding: 20px 0 310px; }
   .badge { grid-row: 1; width: 150px; }
   .hero-copy > p { font-size: 1.125rem; margin-top: 8px; }
   .hero-copy .actions { width: auto; gap: 10px; margin-top: 18px; }

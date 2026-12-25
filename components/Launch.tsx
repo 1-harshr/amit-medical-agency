@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type { Content } from "@/lib/content";
+import { content } from "@/lib/content";
 
 const SHORTEST = 700; // ms since the visit began, so a fast load does not flash past
 const LONGEST = 5000; // a slow connection never holds the page back longer than this
 
 /** Covers the page until its fonts and first-screen pictures are in, then lifts like a shutter. */
-export default function Launch({ t }: { t: Content }) {
+export default function Launch() {
   const [progress, setProgress] = useState(0.08);
   const [phase, setPhase] = useState<"loading" | "lifting" | "gone">("loading");
 
@@ -42,9 +42,14 @@ export default function Launch({ t }: { t: Content }) {
   if (phase === "gone") return null;
   return (
     <div className="launch" data-lifting={phase === "lifting" || undefined} role="status">
-      <Image src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="240px" alt={t.name} loading="eager" fetchPriority="high" />
+      {/* Both languages are in the page; CSS shows the visitor's own from the very first paint. Hidden lazy pictures are not fetched. */}
+      {(["en", "hi"] as const).map((l) => {
+        const { logo, name } = content[l];
+        return <Image key={l} className={l} src={logo.src} width={logo.w} height={logo.h} sizes="240px" alt={name} loading="lazy" />;
+      })}
       <div className="dose" aria-hidden="true"><i style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0 round 99px)` }} /></div>
-      <p>{t.launching}</p>
+      <p className="en">{content.en.launching}</p>
+      <p className="hi">{content.hi.launching}</p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { BRANDS, waLink, type Content, type Lang } from "@/lib/content";
+import { BRANDS, brandLogo, waLink, type Content, type Lang } from "@/lib/content";
 
 export default function Companies({ t, lang }: { t: Content["companies"]; lang: Lang }) {
   const strip = useRef<HTMLDivElement>(null);
@@ -13,7 +13,7 @@ export default function Companies({ t, lang }: { t: Content["companies"]; lang: 
         return (
           <li key={b.id}>
             <a href={waLink(`${t.askMsg} ${b.name}`)} target="_blank" rel="noopener" tabIndex={copy ? -1 : undefined}>
-              <img src={`/brands/${b.id}.webp`} alt={leaf ? "" : name} width={b.w} height={b.h} />
+              <img src={brandLogo(b.id)} alt={leaf ? "" : name} width={b.w} height={b.h} />
               {leaf && <span>{name}</span>}
             </a>
           </li>

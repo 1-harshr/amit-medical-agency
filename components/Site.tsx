@@ -2,7 +2,7 @@
 
 import { content, MAP_URL, PHONE, waLink, type Lang } from "@/lib/content";
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Companies from "./Companies";
 import Delivery from "./Delivery";
 import LangSwitch from "./LangSwitch";
@@ -32,22 +32,31 @@ const schema = {
 // One photo per product row, in the same order as content.products.rows.
 const PHOTOS = ["medicines", "generics", "injectables", "baby"];
 
-export default function Site({ initialLang }: { initialLang: Lang }) {
-  const [lang, setLang] = useState(initialLang);
+export default function Site() {
+  const [lang, setLang] = useState<Lang>("en");
   const reading = useRef<{ section: Element; top: number } | null>(null);
   const t = content[lang];
 
   const switchLang = (to: Lang) => {
     if (to === lang) return;
-    document.cookie = `lang=${to}; path=/; max-age=31536000; samesite=lax`;
+    try { localStorage.setItem("lang", to); } catch {}
+    document.documentElement.lang = to;
     const section = [...document.querySelectorAll("section")].find((s) => s.getBoundingClientRect().bottom > innerHeight / 2);
     reading.current = section ? { section, top: section.getBoundingClientRect().top } : null;
     setLang(to);
   };
+  // The built page is English; the script in the layout has already worked out this visitor's language.
+  useLayoutEffect(() => setLang(document.documentElement.lang === "hi" ? "hi" : "en"), []);
+  // Next writes the built page's English title while it starts up, so put the right one back whenever it changes.
+  useEffect(() => {
+    const apply = () => { if (document.title !== content[lang].title) document.title = content[lang].title; };
+    apply();
+    const watch = new MutationObserver(apply);
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
+  }, [lang]);
   // Hindi and English text differ in height: keep the section being read exactly where it was.
   useLayoutEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = content[lang].title;
     if (!reading.current) return;
     const { section, top } = reading.current;
     reading.current = null;
@@ -60,7 +69,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <noscript><style>{".pile{opacity:1!important}.launch{display:none!important}"}</style></noscript>
 
-      <Launch t={t} />
+      <Launch />
       <a className="skip" href="#main">{t.skip}</a>
       <header className="top">
         <div className="wrap">
@@ -76,6 +85,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
           <div className="wrap hero-main">
             <div className="hero-copy">
               <h1>{t.hero.h1.map((line, i) => <span key={i}>{line} </span>)}</h1>
+              <p className="tag">{t.hero.tag}</p>
               <p>{t.hero.lead}</p>
               <div className="actions" id="order">
                 <a className="btn white" href={waLink(t.hero.orderMsg)} target="_blank" rel="noopener">{t.hero.order}</a>
@@ -100,7 +110,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
             <ul>
               {t.products.rows.map((row, i) => (
                 <li key={PHOTOS[i]} className={PHOTOS[i]}>
-                  <Image src={`/photos/${PHOTOS[i]}.jpg`} alt="" fill sizes="(max-width: 1000px) 50vw, 760px" />
+                  <Image src={PHOTOS[i]} alt="" fill sizes="(max-width: 1000px) 50vw, 760px" />
                   <div>
                     <h3>{row.name}</h3>
                     <p>{row.text}</p>
@@ -112,7 +122,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
         </section>
 
         <section className="how" id="how">
-          <Image src="/photos/racks.jpg" alt="" fill sizes="100vw" />
+          <Image src="racks" alt="" fill sizes="100vw" />
           <div className="wrap">
             <h2>{t.how.h2}</h2>
             <ol>{t.how.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
@@ -122,7 +132,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
         <section className="delivery" id="delivery">
           <div className="wrap delivery-grid">
             <Delivery t={t.delivery} />
-            <div className="photo"><Image src="/photos/cartons.jpg" alt="" fill sizes="(max-width: 1000px) 100vw, 620px" /></div>
+            <div className="photo"><Image src="cartons" alt="" fill sizes="(max-width: 1000px) 100vw, 620px" /></div>
           </div>
         </section>
 
