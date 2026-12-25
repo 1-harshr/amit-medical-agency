@@ -1,10 +1,13 @@
+"use client";
+
 import { content, MAP_URL, PHONE, waLink, type Lang } from "@/lib/content";
 import Image from "next/image";
+import { useLayoutEffect, useRef, useState } from "react";
 import Companies from "./Companies";
 import Delivery from "./Delivery";
 import LangSwitch from "./LangSwitch";
+import Launch from "./Launch";
 import OrderBar from "./OrderBar";
-import OrderSlip from "./OrderSlip";
 import Pile from "./Pile";
 import ShopStatus from "./ShopStatus";
 
@@ -29,39 +32,57 @@ const schema = {
 // One photo per product row, in the same order as content.products.rows.
 const PHOTOS = ["medicines", "generics", "injectables", "baby"];
 
-export default function Site({ lang }: { lang: Lang }) {
+export default function Site({ initialLang }: { initialLang: Lang }) {
+  const [lang, setLang] = useState(initialLang);
+  const reading = useRef<{ section: Element; top: number } | null>(null);
   const t = content[lang];
+
+  const switchLang = (to: Lang) => {
+    if (to === lang) return;
+    document.cookie = `lang=${to}; path=/; max-age=31536000; samesite=lax`;
+    const section = [...document.querySelectorAll("section")].find((s) => s.getBoundingClientRect().bottom > innerHeight / 2);
+    reading.current = section ? { section, top: section.getBoundingClientRect().top } : null;
+    setLang(to);
+  };
+  // Hindi and English text differ in height: keep the section being read exactly where it was.
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = content[lang].title;
+    if (!reading.current) return;
+    const { section, top } = reading.current;
+    reading.current = null;
+    scrollBy({ top: section.getBoundingClientRect().top - top, behavior: "instant" });
+  }, [lang]);
+
   const nav = Object.entries(t.nav);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <noscript><style>{".pile{opacity:1!important}"}</style></noscript>
+      <noscript><style>{".pile{opacity:1!important}.launch{display:none!important}"}</style></noscript>
 
-      <a className="skip" href="#slip">{t.skip}</a>
+      <Launch t={t} />
+      <a className="skip" href="#main">{t.skip}</a>
       <header className="top">
         <div className="wrap">
           <a className="brand" href="#top">{t.name}</a>
           <nav aria-label="Main">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
-          <LangSwitch lang={lang} />
+          <LangSwitch lang={lang} onChange={switchLang} />
         </div>
       </header>
 
-      <main>
+      <main id="main">
         <section className="hero" id="top">
           <Pile />
           <div className="wrap hero-main">
             <div className="hero-copy">
-              <h1>{t.hero.h1.map((line) => <span key={line}>{line} </span>)}</h1>
+              <h1>{t.hero.h1.map((line, i) => <span key={i}>{line} </span>)}</h1>
               <p>{t.hero.lead}</p>
-              <div className="actions">
-                <a className="btn white" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
-                <a className="btn line" href={waLink(t.slip.photoMsg)} target="_blank" rel="noopener">{t.hero.photo}</a>
+              <div className="actions" id="order">
+                <a className="btn white" href={waLink(t.hero.orderMsg)} target="_blank" rel="noopener">{t.hero.order}</a>
+                <a className="btn line" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
               </div>
             </div>
-            <div className="pad">
-              <OrderSlip t={t.slip} />
-              <Image className="stamp" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="190px" alt={t.name} loading="eager" />
-            </div>
+            <Image className="badge" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="(max-width: 640px) 150px, 420px" alt={t.name} loading="eager" />
           </div>
         </section>
 
@@ -78,7 +99,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <div className="split"><h2>{t.products.h2}</h2><p>{t.products.trade}</p></div>
             <ul>
               {t.products.rows.map((row, i) => (
-                <li key={row.name} className={PHOTOS[i]}>
+                <li key={PHOTOS[i]} className={PHOTOS[i]}>
                   <Image src={`/photos/${PHOTOS[i]}.jpg`} alt="" fill sizes="(max-width: 1000px) 50vw, 760px" />
                   <div>
                     <h3>{row.name}</h3>
@@ -93,8 +114,8 @@ export default function Site({ lang }: { lang: Lang }) {
         <section className="how" id="how">
           <Image src="/photos/racks.jpg" alt="" fill sizes="100vw" />
           <div className="wrap">
-            <h2>{t.slip.h2}</h2>
-            <ol>{t.slip.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <h2>{t.how.h2}</h2>
+            <ol>{t.how.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
           </div>
         </section>
 
@@ -126,7 +147,7 @@ export default function Site({ lang }: { lang: Lang }) {
       </main>
 
       <footer><div className="wrap"><strong>{t.foot}</strong><small>{t.marks}</small></div></footer>
-      <OrderBar call={t.hero.call} order={t.hero.order} />
+      <OrderBar t={t.hero} />
     </>
   );
 }

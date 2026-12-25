@@ -44,6 +44,7 @@ export default function Pile() {
     let debt = 0;
     let visible = true;
     let steps = 0;
+    let held = false; // waiting for the launch screen to lift
 
     const draw = () =>
       bodies.forEach((b, i) => {
@@ -65,7 +66,7 @@ export default function Pile() {
     const build = (settle: boolean) => {
       width = root.clientWidth;
       height = root.clientHeight;
-      const k = Math.min(1.1, Math.max(0.52, width / 1180));
+      const k = Math.min(1.1, Math.max(0.52, width / 1340));
       root.style.setProperty("--k", String(k));
       grab = null;
       steps = 0;
@@ -107,7 +108,7 @@ export default function Pile() {
     };
     const run = () => {
       const moving = grab || bodies.some((b) => !b.isSleeping);
-      if (!frame && visible && moving) frame = requestAnimationFrame(tick);
+      if (!frame && visible && moving && !held) frame = requestAnimationFrame(tick);
       else if (!moving) last = 0;
     };
     const wake = () => {
@@ -153,7 +154,20 @@ export default function Pile() {
       Body.setAngularVelocity(bodies[i], (i % 2 ? 1 : -1) * 0.12);
     };
 
-    build(calm);
+    // The delivery drops in on a visitor's first visit only; after that the pile is already there.
+    let seenBefore = false;
+    try { seenBefore = localStorage.getItem("pile-dropped") === "1"; } catch {}
+    const settled = calm || seenBefore;
+    let remember: ReturnType<typeof setTimeout>;
+    const drop = () => {
+      held = false;
+      remember = setTimeout(() => { try { localStorage.setItem("pile-dropped", "1"); } catch {} }, 1500);
+      run();
+    };
+    held = !settled && !document.documentElement.dataset.launched;
+    build(settled);
+    if (held) addEventListener("launched", drop, { once: true });
+    else drop();
     run();
 
     const size = new ResizeObserver(() => {
@@ -184,6 +198,8 @@ export default function Pile() {
     addEventListener("pointercancel", up);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(remember);
+      removeEventListener("launched", drop);
       size.disconnect();
       seen.disconnect();
       root.removeEventListener("pointerdown", down);

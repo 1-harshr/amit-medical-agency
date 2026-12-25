@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PHONE, type Content } from "@/lib/content";
+import { PHONE, waLink, type Content } from "@/lib/content";
 
 type Town = keyof Content["delivery"]["towns"];
 
@@ -17,7 +17,7 @@ export default function Delivery({ t }: { t: Content["delivery"] }) {
           <label key={id}><input type="radio" name="delivery-town" checked={id === town} onChange={() => setTown(id)} /><span>{t.towns[id]}</span></label>
         ))}
       </fieldset>
-      <a className="btn solid" href="#slip" onClick={(e) => { e.preventDefault(); dispatchEvent(new CustomEvent("slip:town", { detail: t.towns[town] })); }}>
+      <a className="btn solid" href={waLink(`${t.orderMsg} ${t.towns[town]}`)} target="_blank" rel="noopener">
         {t.order} {t.towns[town]}
       </a>
       <p>{t.ask} <a className="tap" href={`tel:${PHONE.tel}`}>{PHONE.shown}</a></p>
