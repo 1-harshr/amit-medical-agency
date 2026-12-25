@@ -96,7 +96,7 @@ export default function Site({ initialLang }: { initialLang: Lang }) {
 
         <section className="products" id="products">
           <div className="wrap">
-            <div className="split"><h2>{t.products.h2}</h2><p>{t.products.trade}</p></div>
+            <h2>{t.products.h2}</h2>
             <ul>
               {t.products.rows.map((row, i) => (
                 <li key={PHOTOS[i]} className={PHOTOS[i]}>

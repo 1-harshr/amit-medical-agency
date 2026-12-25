@@ -51,9 +51,8 @@ const en = {
       { name: "Injections", text: "For clinics, nursing homes and hospitals" },
       { name: "Baby care", text: "Baby care products for your counter" },
     ],
-    trade: "Wholesale only. We do not sell directly to patients.",
   },
-  companies: { h2: "Companies we stock", more: "…and many more", ask: "Ask about another company", pause: "Pause", play: "Play", lead: "Tap a company to ask about its medicines on WhatsApp.", askMsg: "Hello, I want to ask about medicines from" },
+  companies: { h2: "Companies we stock", more: "…and many more", ask: "Ask about another company", lead: "Tap a company to ask about its medicines on WhatsApp.", askMsg: "Hello, I want to ask about medicines from" },
   delivery: {
     h2: "Three districts, one supplier",
     lead: "We deliver from Daltonganj to stores and clinics across Palamu, Garhwa and Latehar.",
@@ -109,9 +108,8 @@ const hi: typeof en = {
       { name: "इंजेक्शन", text: "क्लिनिक, नर्सिंग होम और अस्पतालों के लिए" },
       { name: "बेबी केयर", text: "आपके काउंटर के लिए शिशु देखभाल उत्पाद" },
     ],
-    trade: "केवल थोक बिक्री। मरीज़ों को सीधी बिक्री नहीं।",
   },
-  companies: { h2: "जिन कंपनियों की दवाइयाँ हम रखते हैं", more: "…और भी कई कंपनियाँ", ask: "दूसरी कंपनी के बारे में पूछें", pause: "रोकें", play: "चलाएँ", lead: "किसी भी कंपनी पर टैप करें और उसकी दवाइयों के बारे में WhatsApp पर पूछें।", askMsg: "नमस्ते, मुझे इस कंपनी की दवाइयों के बारे में पूछना है:" },
+  companies: { h2: "जिन कंपनियों की दवाइयाँ हम रखते हैं", more: "…और भी कई कंपनियाँ", ask: "दूसरी कंपनी के बारे में पूछें", lead: "किसी भी कंपनी पर टैप करें और उसकी दवाइयों के बारे में WhatsApp पर पूछें।", askMsg: "नमस्ते, मुझे इस कंपनी की दवाइयों के बारे में पूछना है:" },
   delivery: {
     h2: "तीन ज़िले, एक सप्लायर",
     lead: "डाल्टेनगंज से पलामू, गढ़वा और लातेहार के मेडिकल स्टोर और क्लिनिक तक डिलीवरी।",
