@@ -1,6 +1,6 @@
-import { Hind, Khand } from "next/font/google";
+import { Anek_Devanagari } from "next/font/google";
 
-const display = Khand({ subsets: ["latin", "devanagari"], weight: ["600", "700"], variable: "--font-display" });
-const body = Hind({ subsets: ["latin", "devanagari"], weight: ["400", "500", "700"], variable: "--font-body" });
+// One variable family for Hindi and English, headings and text.
+const anek = Anek_Devanagari({ subsets: ["latin", "devanagari"], variable: "--font-anek" });
 
-export const fontClass = `${display.variable} ${body.variable}`;
+export const fontClass = anek.variable;
