@@ -63,17 +63,13 @@ export default function Site() {
     scrollBy({ top: section.getBoundingClientRect().top - top, behavior: "instant" });
   }, [lang]);
 
-  // The glass bar turns light or dark to suit the section passing under it.
-  const [dark, setDark] = useState(true);
+  // Bare on the hero, a white bar as soon as the page has moved.
+  const [solid, setSolid] = useState(false);
   useEffect(() => {
-    const read = () => {
-      const under = [...document.querySelectorAll("main > section, footer")].find((s) => s.getBoundingClientRect().bottom > 52);
-      setDark(!!under?.matches(".stage, .how, .contact, footer"));
-    };
+    const read = () => setSolid(scrollY > 24);
     read();
     addEventListener("scroll", read, { passive: true });
-    addEventListener("resize", read);
-    return () => { removeEventListener("scroll", read); removeEventListener("resize", read); };
+    return () => removeEventListener("scroll", read);
   }, []);
 
   const nav = Object.entries(t.nav);
@@ -84,8 +80,8 @@ export default function Site() {
 
       <Launch />
       <a className="skip" href="#main">{t.skip}</a>
-      <header className="top">
-        <div className="wrap" data-dark={dark || undefined}>
+      <header className="top" data-solid={solid || undefined}>
+        <div className="wrap">
           <a className="brand" href="#top"><Image src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="80px" alt="" />{t.name}</a>
           <nav aria-label="Main">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
           {PORTAL && <a className="door" href={PORTAL}>{t.door.signIn}</a>}

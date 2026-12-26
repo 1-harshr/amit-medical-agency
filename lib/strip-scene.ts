@@ -9,7 +9,7 @@ const CAP_R = 0.27;
 const CAP_LEN = 0.56;
 const TEX = 2048;
 
-type Pocket = { capsule: THREE.Group; dome: THREE.Mesh; home: THREE.Vector3; popped: boolean; age: number; spin: number; lift: number };
+type Pocket = { capsule: THREE.Group; dome: THREE.Mesh; home: THREE.Vector3; spin: number };
 
 export type Label = { name: string; latin: string; trade: string; since: string; hours: string; address: string; phone: string };
 
@@ -22,7 +22,7 @@ const relief = (x: number, y: number) =>
 
 function studio(renderer: THREE.WebGLRenderer) {
   const room = new THREE.Scene();
-  room.add(new THREE.Mesh(new THREE.SphereGeometry(20), new THREE.MeshBasicMaterial({ color: "#33507f", side: THREE.BackSide })));
+  room.add(new THREE.Mesh(new THREE.SphereGeometry(20), new THREE.MeshBasicMaterial({ color: "#5b6670", side: THREE.BackSide })));
   const lamp = (w: number, h: number, at: [number, number, number], power: number, tint = "#ffffff") => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(power), side: THREE.DoubleSide }));
     m.position.set(...at);
@@ -32,9 +32,9 @@ function studio(renderer: THREE.WebGLRenderer) {
   lamp(14, 6, [0, 12, 8], 5);
   lamp(3, 14, [-12, 2, 8], 4);
   lamp(2, 12, [11, 0, 9], 3.5);
-  lamp(7, 16, [-6, -2, 14], 1.9, "#eef4ff");
-  lamp(5, 16, [6, 3, 14], 1.5, "#dfeaff");
-  lamp(14, 6, [0, -14, 2], 0.25, "#0b2a63");
+  lamp(7, 16, [-6, -2, 14], 1.9, "#fafafa");
+  lamp(5, 16, [6, 3, 14], 1.5, "#f4f4f4");
+  lamp(14, 6, [0, -14, 2], 0.25, "#404a52");
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = pmrem.fromScene(room, 0.03).texture;
   pmrem.dispose();
@@ -61,7 +61,10 @@ function knurl() {
   return t;
 }
 
-export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) {
+/** The page's own colours, so that strip and page always match. */
+const ink = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+
+export function createStrip(host: HTMLElement) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -86,8 +89,8 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
   // Clear plastic: black, added to what is behind it, so only the reflections show. Far cheaper than real refraction.
   const plastic = new THREE.MeshPhysicalMaterial({ color: "#000000", roughness: 0.07, metalness: 0, envMapIntensity: 1, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false });
   const gel = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 });
-  const navy = gel("#0a3fe0");
-  const white = gel("#f4f8ff");
+  const cap = gel(ink("main"));
+  const white = gel("#fbfbfb");
 
   // Half a capsule each, the cap a touch wider than the body, as real shells are.
   const half = (r: number, reach: number) => {
@@ -141,10 +144,9 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       holder.position.set(x, y, z + 0.04);
       holder.rotation.set(-0.0144 * y, 0.036 * x, portrait ? Math.PI / 2 : 0, "XYZ"); // lie flat on the bowed sheet
       const dome = new THREE.Mesh(domeGeo, plastic);
-      dome.userData.pocket = i;
       dome.renderOrder = 2;
       const capsule = new THREE.Group();
-      const top = new THREE.Mesh(capGeo, navy);
+      const top = new THREE.Mesh(capGeo, cap);
       const bottom = new THREE.Mesh(bodyGeo, white);
       bottom.rotation.x = Math.PI;
       capsule.add(top, bottom);
@@ -153,7 +155,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       capsule.rotation.z = Math.sin(i * 7.3) * 0.05;
       holder.add(dome, capsule);
       strip.add(holder);
-      return { capsule, dome, home, popped: false, age: 0, spin: Math.sin(i * 12.9) , lift: 0 };
+      return { capsule, dome, home, spin: Math.sin(i * 12.9) };
     });
     if (printed) paint();
   };
@@ -176,7 +178,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       g.roundRect(3, 3, c.width - 6, c.height - 6, 96);
       g.save();
       g.clip();
-      g.fillStyle = "#e6eefb";
+      g.fillStyle = "#f1f4f4";
       g.fillRect(0, 0, c.width, c.height);
       return g;
     };
@@ -189,7 +191,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       const k = TEX / LONG;
       g.translate(c.width / 2, c.height / 2);
       if (tall) g.rotate(Math.PI / 2);
-      g.fillStyle = "#0b3ba6";
+      g.fillStyle = ink("main");
       g.textAlign = "center";
       g.textBaseline = "middle";
       type(g, 700, 46);
@@ -199,7 +201,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
         g.save();
         g.translate(((i % 5) - 2) * 1.2 * k, (i < 5 ? -0.72 : 0.72) * k);
         g.filter = "blur(14px)";
-        g.fillStyle = "rgba(8,28,80,.55)";
+        g.fillStyle = "rgba(10,25,30,.45)";
         g.beginPath();
         g.roundRect(-0.36 * k, -0.64 * k, 0.72 * k, 1.28 * k, 0.36 * k);
         g.fill();
@@ -217,7 +219,7 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       g.save();
       g.translate(w / 2, h / 2);
       g.rotate(-0.32);
-      g.fillStyle = "#8fb0e8";
+      g.fillStyle = ink("mid");
       g.textAlign = "center";
       type(g, 700, 40);
       const line = both.repeat(6);
@@ -227,11 +229,11 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       const m = tall ? 70 : 120;
       const top = tall ? 300 : 105;
       const bottom = h - top;
-      g.fillStyle = "#e6eefb";
+      g.fillStyle = "#f1f4f4";
       g.beginPath();
       g.roundRect(m, top, w - m * 2, bottom - top, 60);
       g.fill();
-      g.strokeStyle = g.fillStyle = "#082a7c";
+      g.strokeStyle = g.fillStyle = ink("navy");
       g.lineWidth = 8;
       g.stroke();
       g.textBaseline = "alphabetic";
@@ -282,17 +284,15 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
   let shown = 0;
   const aim = { x: 0, y: 0 };
   const tilt = { x: 0, y: 0 };
-  let hovered = -1;
   let visible = true;
   let frame = 0;
   let last = 0;
   let dirty = true;
-  let refill = 0;
   let halfW = 1;
   let clearOf = 0; // on upright screens, the height the strip must start below so it never sits on the buttons
   const halfH = Math.tan(THREE.MathUtils.degToRad(17.5)) * 10;
 
-  const place = (dt: number) => {
+  const place = () => {
     const p = shown;
     const flip = ease((p - 0.08) / 0.34); // front to back
     const again = ease((p - 0.66) / 0.24); // back to front
@@ -310,20 +310,17 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
       mix(start.rz, 0, flip) + again * 0.12,
     );
     pockets.forEach((k, i) => {
-      if (k.popped) k.age += dt;
-      k.lift = mix(k.lift, hovered === i && !k.popped ? 1 : 0, 1 - Math.exp(-dt * 14));
       const c = k.capsule;
-      const t = k.age;
       const burst = clamp((p - 0.8 - (i * 0.37 % 1) * 0.05) / 0.15);
       const side = i % 5 - 2;
       c.position.set(
-        k.home.x + k.spin * t * 1.6 + side * burst * 0.9,
-        k.home.y + t * 1.8 - t * t * 5.2 + k.spin * burst * 1.6,
-        k.home.z + k.lift * 0.1 + t * 4.2 + burst * burst * 9,
+        k.home.x + side * burst * 0.9,
+        k.home.y + k.spin * burst * 1.6,
+        k.home.z + burst * burst * 9,
       );
-      c.rotation.set(t * 5 + burst * 5 * (k.spin + 0.4), t * 2, Math.sin(i * 7.3) * 0.05 + k.spin * (t * 6 + burst * 3));
-      c.visible = t < 2.2 && burst < 1;
-      k.dome.scale.z = mix(1, 0.34, clamp(Math.max(t * 9, burst * 8)));
+      c.rotation.set(burst * 5 * (k.spin + 0.4), 0, Math.sin(i * 7.3) * 0.05 + k.spin * burst * 3);
+      c.visible = burst < 1;
+      k.dome.scale.z = mix(1, 0.34, clamp(burst * 8));
     });
   };
 
@@ -336,11 +333,9 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
     shown += (progress - shown) * k;
     tilt.x += (aim.x - tilt.x) * k * 0.6;
     tilt.y += (aim.y - tilt.y) * k * 0.6;
-    if (refill && now > refill) { refill = 0; pockets.forEach((q) => { q.popped = false; q.age = 0; }); }
-    place(dt);
+    place();
     renderer.render(scene, camera);
-    const moving = dirty || refill || Math.abs(progress - shown) > 0.0004 || Math.abs(aim.x - tilt.x) + Math.abs(aim.y - tilt.y) > 0.002
-      || pockets.some((q, i) => (q.popped && q.age < 2.2) || Math.abs(q.lift - (hovered === i && !q.popped ? 1 : 0)) > 0.01);
+    const moving = dirty || Math.abs(progress - shown) > 0.0004 || Math.abs(aim.x - tilt.x) + Math.abs(aim.y - tilt.y) > 0.002;
     dirty = false;
     if (moving) wake();
     else last = 0;
@@ -368,33 +363,12 @@ export function createStrip(host: HTMLElement, onPop: (pocket: number) => void) 
   const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = 0; if (visible) redraw(); });
   seen.observe(host);
 
-  const ray = new THREE.Raycaster();
-  const at = new THREE.Vector2();
-  const hit = (e: MouseEvent) => {
-    if (shown > 0.12) return -1;
-    const r = host.getBoundingClientRect();
-    at.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-    ray.setFromCamera(at, camera);
-    return (ray.intersectObjects(pockets.map((k) => k.dome))[0]?.object.userData.pocket as number) ?? -1;
-  };
   const move = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    if (!calm) { aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1; }
-    hovered = e.target === renderer.domElement ? hit(e) : -1;
-    renderer.domElement.style.cursor = hovered >= 0 && !pockets[hovered].popped ? "pointer" : "";
+    if (e.pointerType !== "mouse" || calm) return;
+    aim.x = (e.clientX / innerWidth) * 2 - 1; aim.y = (e.clientY / innerHeight) * 2 - 1;
     wake();
   };
-  const click = (e: MouseEvent) => {
-    const i = hit(e);
-    if (i < 0 || pockets[i].popped || refill) return;
-    pockets[i].popped = true;
-    if (calm) pockets[i].age = 3;
-    if (pockets.every((k) => k.popped)) refill = performance.now() + 2600;
-    onPop(i);
-    redraw();
-  };
   addEventListener("pointermove", move, { passive: true });
-  renderer.domElement.addEventListener("click", click);
 
   return {
     async print(label: Label, lang: Lang) {

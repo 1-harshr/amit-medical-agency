@@ -50,7 +50,6 @@ const en = {
       ["delivery", "Your order comes to your store."],
     ],
   },
-  strip: { hint: "Press a capsule", ask: "Ask on WhatsApp" },
   label: { trade: "Medicine wholesaler", since: "Since 1997", hours: "Mon to Sat, 10 am to 8 pm", address: "Hospital Road, Daltonganj 822101" },
   products: {
     h2: "On our shelves",
@@ -111,7 +110,6 @@ const hi: typeof en = {
       ["डिलीवरी", "माल आपकी दुकान तक पहुँचाएँगे।"],
     ],
   },
-  strip: { hint: "कोई कैप्सूल दबाइए", ask: "WhatsApp पर पूछें" },
   label: { trade: "थोक दवा विक्रेता", since: "1997 से", hours: "सोम से शनि, सुबह 10 से रात 8 बजे", address: "हॉस्पिटल रोड, डाल्टेनगंज 822101" },
   products: {
     h2: "हमारे यहाँ क्या मिलता है",

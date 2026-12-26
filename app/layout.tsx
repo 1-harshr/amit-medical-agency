@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: t.description,
   openGraph: { type: "website", title: t.title, description: t.description },
 };
-export const viewport: Viewport = { themeColor: "#04103f" };
+export const viewport: Viewport = { themeColor: "#f4fdf8" };
 
 // Runs before anything is drawn: the visitor's last choice, or on a first visit the browser's own language.
 const pickLang = `try{var l=localStorage.getItem("lang")}catch(e){}if(l!=="hi"&&l!=="en")l=/^hi\\b/i.test(navigator.language)?"hi":"en";document.documentElement.lang=l`;

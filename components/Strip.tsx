@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BRANDS, brandLogo, PHONE, waLink, type Content, type Lang } from "@/lib/content";
+import { PHONE, type Content, type Lang } from "@/lib/content";
 import type { createStrip } from "@/lib/strip-scene";
 
 type Scene = ReturnType<typeof createStrip>;
@@ -11,7 +11,6 @@ export default function Strip({ t, lang, children }: { t: Content; lang: Lang; c
   const stage = useRef<HTMLElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState<Scene | null>(null);
-  const [popped, setPopped] = useState<number | null>(null);
 
   useEffect(() => {
     let live: Scene | null = null;
@@ -19,7 +18,7 @@ export default function Strip({ t, lang, children }: { t: Content; lang: Lang; c
     const ready = () => { document.documentElement.dataset.strip = "ready"; dispatchEvent(new Event("strip-ready")); };
     // three.js is large, so it arrives after the page's own text and buttons.
     import("@/lib/strip-scene")
-      .then((m) => { if (!gone) setScene(live = m.createStrip(host.current!, setPopped)); })
+      .then((m) => { if (!gone) setScene(live = m.createStrip(host.current!)); })
       .catch(() => { if (!gone) { stage.current!.dataset.flat = "true"; ready(); } }); // no WebGL: the logo stands in
     return () => { gone = true; live?.destroy(); };
   }, []);
@@ -47,21 +46,11 @@ export default function Strip({ t, lang, children }: { t: Content; lang: Lang; c
     return () => { removeEventListener("scroll", read); removeEventListener("resize", read); };
   }, [scene]);
 
-  const brand = popped === null ? null : BRANDS[popped];
-  const name = brand && (lang === "hi" ? brand.hi : brand.name);
   return (
     <section className="stage" id="top" ref={stage}>
       <div className="pin">
         <div className="scene" ref={host} aria-hidden="true" />
         {children}
-        <div className="popped" aria-live="polite">
-          {popped === null ? <p>{t.strip.hint}</p> : (
-            <a key={popped} href={waLink(brand ? `${t.companies.askMsg} ${brand.name}` : undefined)} target="_blank" rel="noopener">
-              {brand ? <img src={brandLogo(brand.id)} alt={name!} width={brand.w} height={brand.h} /> : <b>{t.companies.more}</b>}
-              <span>{t.strip.ask}</span>
-            </a>
-          )}
-        </div>
       </div>
     </section>
   );
