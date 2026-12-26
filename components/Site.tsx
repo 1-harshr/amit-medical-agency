@@ -1,6 +1,6 @@
 "use client";
 
-import { content, MAP_URL, PHONE, waLink, type Lang } from "@/lib/content";
+import { content, MAP_URL, PHONE, PORTAL, waLink, type Lang } from "@/lib/content";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Companies from "./Companies";
@@ -88,6 +88,7 @@ export default function Site() {
         <div className="wrap" data-dark={dark || undefined}>
           <a className="brand" href="#top"><Image src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="80px" alt="" />{t.name}</a>
           <nav aria-label="Main">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+          {PORTAL && <a className="door" href={PORTAL}>{t.door.signIn}</a>}
           <LangSwitch lang={lang} onChange={switchLang} />
         </div>
       </header>
@@ -102,6 +103,7 @@ export default function Site() {
               <a className="btn white" href={waLink(t.hero.orderMsg)} target="_blank" rel="noopener">{t.hero.order}</a>
               <a className="btn line" href={`tel:${PHONE.tel}`}>{t.hero.call} {PHONE.shown}</a>
             </div>
+            {PORTAL && <p className="doors"><span>{t.door.ask}</span> <a href={PORTAL}>{t.door.open}</a> <a href={`${PORTAL}/apply`}>{t.door.apply}</a></p>}
           </div>
           <Image className="badge" src={t.logo.src} width={t.logo.w} height={t.logo.h} sizes="420px" alt="" />
         </Strip>

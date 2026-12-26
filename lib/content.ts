@@ -1,5 +1,7 @@
 export type Lang = "en" | "hi";
 
+/** Where the ordering portal lives. Until it has a public address this is empty, and no sign-in link is shown. */
+export const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL ?? "").replace(/\/+$/, "");
 export const PHONE = { tel: "+917004859677", wa: "917004859677", shown: "70048 59677" };
 export const MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=Hospital+Road%2C+Daltonganj%2C+Jharkhand+822101";
@@ -29,6 +31,7 @@ const en = {
   name: "Amit Medical Agency",
   logo: { src: "logo-en", w: 1000, h: 874 },
   nav: { companies: "Companies", products: "Products", delivery: "Delivery", contact: "Contact" },
+  door: { signIn: "Sign in", ask: "Medical store?", open: "Sign in to order", apply: "Open an account" },
   launching: "Opening the shop…",
   skip: "Skip to content",
   hero: {
@@ -89,6 +92,7 @@ const hi: typeof en = {
   name: "अमित मेडिकल एजेंसी",
   logo: { src: "logo-hi", w: 959, h: 1000 },
   nav: { companies: "कंपनियाँ", products: "उत्पाद", delivery: "डिलीवरी", contact: "संपर्क" },
+  door: { signIn: "साइन इन", ask: "मेडिकल स्टोर है?", open: "साइन इन करके ऑर्डर करें", apply: "खाता खोलें" },
   launching: "दुकान खुल रही है…",
   skip: "सीधे मुख्य जानकारी पर जाएँ",
   hero: {
