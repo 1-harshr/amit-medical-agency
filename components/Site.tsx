@@ -8,6 +8,7 @@ import Delivery from "./Delivery";
 import LangSwitch from "./LangSwitch";
 import Launch from "./Launch";
 import OrderBar from "./OrderBar";
+import Pile from "./Pile";
 import ShopStatus from "./ShopStatus";
 import Strip from "./Strip";
 
@@ -159,6 +160,7 @@ export default function Site() {
             <div><dt>{t.contact.hours[0]}</dt><dd>{t.contact.hours[1]}<ShopStatus t={t.contact} /></dd></div>
             <div><dt>{t.contact.owner[0]}</dt><dd>{t.contact.owner[1]}</dd></div>
           </dl>
+          <Pile />
         </section>
       </main>
 
